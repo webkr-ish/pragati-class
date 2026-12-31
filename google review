@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave a Review - Pragati Coaching Classes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .star-btn {
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .star-btn:active {
+      transform: scale(1.2);
+    }
+    .tag-chip {
+      transition: all 0.18s ease;
+    }
+    .tag-chip.active {
+      background-color: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.15);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: popIn 0.35s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen min-h-[100dvh] text-slate-800 flex flex-col items-center">
+
+  <main class="w-full max-w-[440px] mx-auto bg-[#f8fafc] rounded-b-3xl sm:rounded-3xl sm:mt-6 shadow-xl shadow-slate-200/80 overflow-hidden border border-slate-200/70">
+
+    <!-- 1. TOP BANNER & PROFILE HEADER -->
+    <div class="relative bg-white pb-5 border-b border-slate-100">
+      <div id="coverBanner" class="h-28 w-full bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-900 bg-cover bg-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/25"></div>
+        <span class="absolute top-3 right-3 bg-white/15 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1 rounded-full border border-white/20">
+          Official Review Page
+        </span>
+      </div>
+
+      <div class="px-5 flex items-center gap-3.5 -mt-9 relative z-10">
+        <div class="w-20 h-20 rounded-full bg-white p-1 shadow-md border border-slate-200 shrink-0 overflow-hidden">
+          <img id="businessLogo" src="" alt="Logo" class="w-full h-full object-cover rounded-full bg-slate-100" />
+        </div>
+        <div class="pt-9 min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="businessName" class="text-[17px] font-extrabold text-slate-900 leading-tight truncate"></h1>
+            <svg id="verifiedBadge" class="w-4 h-4 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+            </svg>
+          </div>
+          <p id="businessTagline" class="text-xs text-slate-500 mt-0.5 leading-snug"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. LEAVE A GOOGLE REVIEW CARD -->
+    <div class="p-4 fade-in">
+      <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 48 48">
+              <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+              <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+              <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+              <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+            </svg>
+            <h2 class="text-[15px] font-bold text-slate-900">Leave a Google Review</h2>
+          </div>
+          <span class="text-[11px] font-semibold bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full">
+            Quick Review
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Select stars & tap options below to auto-fill your review</p>
+
+        <!-- Interactive 5 Stars -->
+        <div class="mt-4 flex flex-col items-center">
+          <div id="starContainer" class="flex items-center justify-center gap-2"></div>
+          <span id="starLabel" class="text-xs font-semibold text-amber-600 mt-1.5">Excellent Experience!</span>
+        </div>
+
+        <!-- Clickable Options -->
+        <div id="tagsContainer" class="mt-4 flex flex-wrap justify-center gap-2"></div>
+
+        <!-- Review Text Box -->
+        <div class="mt-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="reviewText" class="text-xs font-semibold text-slate-700">Your Review</label>
+            <button type="button" id="clearTextBtn" class="text-[11px] text-slate-400 hover:text-slate-600 font-medium">
+              Clear
+            </button>
+          </div>
+          <textarea
+            id="reviewText"
+            rows="4"
+            placeholder="Tap any option above to get a ready review, or type your own..."
+            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:bg-white transition resize-none leading-relaxed"
+          ></textarea>
+        </div>
+
+        <!-- Copy & Open Google Review Button -->
+        <button
+          type="button"
+          id="postGoogleBtn"
+          class="mt-4 w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-sm font-bold shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Copy & Post on Google</span>
+        </button>
+      </section>
+
+      <!-- Thank You Line (Same rahegi) -->
+      <p id="footerText" class="text-center text-[11px] text-slate-400 pt-4 pb-1"></p>
+    </div>
+  </main>
+
+  <!-- EKDUM NEECHE CENTER MEIN POWERED BY IBOOK -->
+  <footer class="w-full mt-auto pt-8 pb-5 text-center">
+    <a
+      id="poweredLink"
+      href="https://instagram.com/kr.i.sh11"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-block text-xs font-light tracking-wide text-slate-400 hover:opacity-80 transition"
+    >
+      powered by <span class="font-bold text-indigo-700">ibook</span>
+    </a>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-12 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 whitespace-nowrap">
+    Copied!
+  </div>
+
+  <script>
+    // =========================================================
+    // CONFIG — BAS YAHAN APNE LINKS DALO
+    // =========================================================
+    const CONFIG = {
+      businessName: "Pragati Coaching Classes",
+      tagline: "Concept Clarity • Boards & Competitive Exams",
+      verified: true,
+
+      // 1. Gol logo ka direct link
+      logoUrl: "https://i.postimg.cc/sQ0gvm7b/PCC.jpg",
+
+      // 2. Upar wale banner ki photo ka direct link (khali chhodoge toh blue banner dikhega)
+      bannerUrl: "https://i.postimg.cc/tTHVvDQj/Whats-App-Image-2026-07-10-at-10-59-43-PM-(1).jpg",
+
+      // 3. Apna asli Google Review link
+      googleReviewUrl: "https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review",
+
+      // 4. Apna Instagram link (powered by ibook par click karne se ye khulega)
+      instagramUrl: "https://instagram.com/kr.i.sh11",
+
+      tags: [
+        { icon: "👨‍🏫", label: "Best Faculty", phrase: "experienced and supportive teachers" },
+        { icon: "📘", label: "Clear Concepts", phrase: "clear concept-based teaching" },
+        { icon: "💡", label: "Doubt Clearing", phrase: "regular doubt-clearing sessions" },
+        { icon: "📝", label: "Best Notes", phrase: "well-structured study material and tests" },
+        { icon: "🎯", label: "Great Results", phrase: "focused exam preparation and guidance" },
+        { icon: "⭐", label: "Highly Recommended", phrase: "a disciplined and motivating learning environment" }
+      ]
+    };
+
+    let selectedStars = 5;
+    let selectedTags = new Set();
+
+    const starLabels = {
+      1: "Thanks for your honest feedback",
+      2: "We will work hard to improve",
+      3: "Good experience — thank you!",
+      4: "Great experience! Thank you",
+      5: "Excellent Experience! Thanks for 5 stars"
+    };
+
+    // Apply Config
+    document.title = `Review ${CONFIG.businessName}`;
+    document.getElementById("businessName").textContent = CONFIG.businessName;
+    document.getElementById("businessTagline").textContent = CONFIG.tagline;
+    document.getElementById("businessLogo").src = CONFIG.logoUrl;
+    document.getElementById("footerText").textContent = `Thank you for supporting ${CONFIG.businessName}`;
+    document.getElementById("poweredLink").href = CONFIG.instagramUrl;
+    if (!CONFIG.verified) document.getElementById("verifiedBadge").style.display = "none";
+
+    // Apply Banner Photo if provided
+    if (CONFIG.bannerUrl) {
+      document.getElementById("coverBanner").style.backgroundImage = `url('${CONFIG.bannerUrl}')`;
+    }
+
+    // Render Stars
+    const starContainer = document.getElementById("starContainer");
+    function renderStars() {
+      starContainer.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-btn p-1 focus:outline-none";
+        btn.setAttribute("aria-label", `${i} star`);
+        btn.innerHTML = `
+          <svg class="w-9 h-9 ${i <= selectedStars ? 'text-amber-400' : 'text-slate-200'}" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+          </svg>
+        `;
+        btn.addEventListener("click", () => {
+          selectedStars = i;
+          renderStars();
+          document.getElementById("starLabel").textContent = starLabels[i];
+        });
+        starContainer.appendChild(btn);
+      }
+    }
+
+    // Format Selected Phrases
+    function formatList(items) {
+      if (items.length === 1) return items[0];
+      if (items.length === 2) return `${items[0]} and ${items[1]}`;
+      return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+    }
+
+    // Fixed Sweet Review Suggestion
+    function updateSweetReview() {
+      const box = document.getElementById("reviewText");
+      if (selectedTags.size === 0) {
+        box.value = "";
+        return;
+      }
+      const phrases = Array.from(selectedTags)
+        .sort((a, b) => a - b)
+        .map(i => CONFIG.tags[i].phrase);
+
+      box.value = `Had a wonderful experience at ${CONFIG.businessName}! Really appreciate ${formatList(phrases)}. Highly recommended for all students!`;
+    }
+
+    // Render Highlight Chips
+    const tagsContainer = document.getElementById("tagsContainer");
+    function renderTags() {
+      tagsContainer.innerHTML = "";
+      CONFIG.tags.forEach((tag, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tag-chip text-xs font-medium px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 flex items-center gap-1.5 ${selectedTags.has(idx) ? 'active' : ''}`;
+        btn.innerHTML = `<span>${tag.icon}</span><span>${tag.label}</span>`;
+        btn.addEventListener("click", () => {
+          if (selectedTags.has(idx)) {
+            selectedTags.delete(idx);
+          } else {
+            selectedTags.add(idx);
+          }
+          renderTags();
+          updateSweetReview();
+        });
+        tagsContainer.appendChild(btn);
+      });
+    }
+
+    // Clear Text Button
+    document.getElementById("clearTextBtn").addEventListener("click", () => {
+      selectedTags.clear();
+      renderTags();
+      document.getElementById("reviewText").value = "";
+      document.getElementById("reviewText").focus();
+    });
+
+    // Safe Clipboard Copy
+    function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    // Copy & Open Google Review
+    document.getElementById("postGoogleBtn").addEventListener("click", () => {
+      const text = document.getElementById("reviewText").value.trim();
+      if (text) {
+        copyToClipboard(text);
+        showToast("Review copied! Ab Google par Paste kar dein");
+      }
+      window.open(CONFIG.googleReviewUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // Initial Render
+    renderStars();
+    renderTags();
+  </script>
+</body>
+</html>
