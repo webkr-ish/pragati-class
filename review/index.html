@@ -30,8 +30,8 @@
       box-shadow: 0 1px 4px rgba(37, 99, 235, 0.15);
     }
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .fade-in {
       animation: popIn 0.35s ease forwards;
@@ -67,9 +67,10 @@
       </div>
     </div>
 
-    <!-- 2. LEAVE A GOOGLE REVIEW CARD -->
-    <div class="p-4 fade-in">
-      <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+    <div class="p-4">
+
+      <!-- 2. LEAVE A GOOGLE REVIEW CARD -->
+      <section id="reviewSection" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 fade-in">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 48 48">
@@ -124,7 +125,52 @@
         </button>
       </section>
 
-      <!-- Thank You Line (Same rahegi) -->
+      <!-- 3. THANK YOU IMAGE CARD (Post button dabane ke baad yahi dikhega) -->
+      <section id="thankYouSection" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 fade-in text-center">
+
+        <!-- Custom Image Card (Agar thankYouImageUrl dala hoga) -->
+        <div id="thankYouImageWrap" class="hidden overflow-hidden rounded-xl border border-slate-100 shadow-sm bg-slate-50">
+          <img
+            id="thankYouImage"
+            src=""
+            alt="Thank You Card"
+            class="w-full h-auto block object-contain"
+          />
+        </div>
+
+        <!-- Default Fallback Card (Agar image link khali ho ya load na ho) -->
+        <div id="thankYouFallback" class="py-6 px-3">
+          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mb-3">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-900">Thank You!</h2>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            Your feedback means a lot to us and helps other students find us.
+          </p>
+        </div>
+
+        <!-- Helpful Action Buttons below Thank You Card -->
+        <div class="mt-4 flex flex-col gap-2">
+          <button
+            type="button"
+            id="reopenGoogleBtn"
+            class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition"
+          >
+            Open Google Review Again
+          </button>
+          <button
+            type="button"
+            id="backToReviewBtn"
+            class="w-full py-2 px-4 rounded-xl text-slate-500 hover:text-slate-700 text-xs font-semibold transition"
+          >
+            ← Back to Review Form
+          </button>
+        </div>
+      </section>
+
+      <!-- Thank You Line -->
       <p id="footerText" class="text-center text-[11px] text-slate-400 pt-4 pb-1"></p>
     </div>
   </main>
@@ -133,7 +179,7 @@
   <footer class="w-full mt-auto pt-8 pb-5 text-center">
     <a
       id="poweredLink"
-      href="https://instagram.com/kr.i.sh11"
+      href="https://instagram.com/YOUR_INSTA_USERNAME"
       target="_blank"
       rel="noopener noreferrer"
       class="inline-block text-xs font-light tracking-wide text-slate-400 hover:opacity-80 transition"
@@ -149,24 +195,27 @@
 
   <script>
     // =========================================================
-    // CONFIG — BAS YAHAN APNE LINKS DALO
+    // CONFIG — BAS YAHAN APNE LINKS DALO (HAR CLIENT KE LIYE EASY)
     // =========================================================
     const CONFIG = {
       businessName: "Pragati Coaching Classes",
       tagline: "Concept Clarity • Boards & Competitive Exams",
-      verified: false,
+      verified: false, // Blue tick hata diya hai
 
       // 1. Gol logo ka direct link
       logoUrl: "https://i.postimg.cc/sQ0gvm7b/PCC.jpg",
 
-      // 2. Upar wale banner ki photo ka direct link (khali chhodoge toh blue banner dikhega)
+      // 2. Upar wale banner ki photo ka direct link
       bannerUrl: "https://i.postimg.cc/tTHVvDQj/Whats-App-Image-2026-07-10-at-10-59-43-PM-(1).jpg",
 
       // 3. Apna asli Google Review link
       googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJTbt0JdVZ7TkRYywMZ6NkkKc",
 
-      // 4. Apna Instagram link (powered by ibook par click karne se ye khulega)
-      instagramUrl: "https://instagram.com/kr.i.sh11",
+      // 4. THANK YOU CARD IMAGE KA DIRECT LINK (Bas yahan naya link dalo!)
+      thankYouImageUrl: "https://i.postimg.cc/v8xTfSPy/pcc-thq-card.png",
+
+      // 5. Apna Instagram link (powered by ibook par click karne se ye khulega)
+      instagramUrl: "https://instagram.com/YOUR_INSTA_USERNAME",
 
       tags: [
         { icon: "👨‍🏫", label: "Best Faculty", phrase: "experienced and supportive teachers" },
@@ -199,8 +248,24 @@
     if (!CONFIG.verified) document.getElementById("verifiedBadge").style.display = "none";
 
     // Apply Banner Photo if provided
-    if (CONFIG.bannerUrl) {
-      document.getElementById("coverBanner").style.backgroundImage = `url('${CONFIG.bannerUrl}')`;
+    if (CONFIG.bannerUrl && CONFIG.bannerUrl.trim() !== "") {
+      document.getElementById("coverBanner").style.backgroundImage = `url('${CONFIG.bannerUrl.trim()}')`;
+    }
+
+    // Setup Thank You Card Image (with automatic fallback if empty or broken)
+    const thankYouImageWrap = document.getElementById("thankYouImageWrap");
+    const thankYouImage = document.getElementById("thankYouImage");
+    const thankYouFallback = document.getElementById("thankYouFallback");
+
+    if (CONFIG.thankYouImageUrl && CONFIG.thankYouImageUrl.trim() !== "") {
+      thankYouImage.src = CONFIG.thankYouImageUrl.trim();
+      thankYouImageWrap.classList.remove("hidden");
+      thankYouFallback.classList.add("hidden");
+
+      thankYouImage.onerror = () => {
+        thankYouImageWrap.classList.add("hidden");
+        thankYouFallback.classList.remove("hidden");
+      };
     }
 
     // Render Stars
@@ -312,14 +377,36 @@
       }, 2400);
     }
 
-    // Copy & Open Google Review
+    // Sections
+    const reviewSection = document.getElementById("reviewSection");
+    const thankYouSection = document.getElementById("thankYouSection");
+
+    // Copy, Open Google Review & Switch to Thank You Card
     document.getElementById("postGoogleBtn").addEventListener("click", () => {
       const text = document.getElementById("reviewText").value.trim();
       if (text) {
         copyToClipboard(text);
         showToast("Review copied! Ab Google par Paste kar dein");
       }
+
+      // Open Google Review in new tab
       window.open(CONFIG.googleReviewUrl, "_blank", "noopener,noreferrer");
+
+      // Show Thank You Card on this page
+      reviewSection.classList.add("hidden");
+      thankYouSection.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Reopen Google Review button
+    document.getElementById("reopenGoogleBtn").addEventListener("click", () => {
+      window.open(CONFIG.googleReviewUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // Back to Review Form button
+    document.getElementById("backToReviewBtn").addEventListener("click", () => {
+      thankYouSection.classList.add("hidden");
+      reviewSection.classList.remove("hidden");
     });
 
     // Initial Render
